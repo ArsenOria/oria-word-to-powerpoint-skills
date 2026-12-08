@@ -1,0 +1,134 @@
+{
+  "brand": "Oria",
+  "brand_url": "https://www.oria.one/",
+  "help_url": "https://www.oria.one/docs",
+  "keyword": "Convert Word to PowerPoint",
+  "title": "Oria - Convert Word to PowerPoint Claude Skills",
+  "intro": "Prepare a traceable slide outline from Word headings, tables, and references with open-source Claude skills from",
+  "accent": "1e54cc",
+  "logos": {
+    "light": "assets/brand/wordmark-light.svg",
+    "dark": "assets/brand/wordmark-dark.svg"
+  },
+  "alt": "An outline from a synthetic Word delivery pilot brief and an illustrative Oria slide showing on-time delivery rising from 82% to 94%",
+  "connected": true,
+  "capabilities": [
+    [
+      "Extract main-body headings, text, table rows, and recorded references from a Word .docx",
+      true,
+      true
+    ],
+    [
+      "Build a reviewable slide outline with Word source locations",
+      true,
+      true
+    ],
+    [
+      "Preview a designed deck through the Oria connector for Claude or ChatGPT",
+      false,
+      true
+    ],
+    [
+      "Export an editable PowerPoint file through the Oria connector",
+      false,
+      true
+    ],
+    [
+      "Redesign one slide at a time with the Oria desktop PowerPoint add-in",
+      false,
+      true
+    ]
+  ],
+  "summary": "Use the local skills to inventory a Word document and write a source-linked outline. Use the separately installed Oria connector to preview a design and export an editable PowerPoint file.",
+  "manual": "Identify heading levels, copy text and table values, then record where each item came from as you draft the outline.",
+  "subscription": "The local scripts are free under MIT. Oria Starter is $19 a month with 60 tokens, Professional is $59 with 200 tokens, and Team is $399 with 1,200 shared tokens for up to 50 accounts. Prices exclude VAT. The 7-day Starter and Professional trial requires a payment method.",
+  "connection": "The skills read a local Word file and prepare JSON and Markdown. Install the Oria connector or PowerPoint add-in separately for slide design.",
+  "license": "MIT",
+  "marketplace": {
+    "name": "oria-word-to-powerpoint-skills",
+    "plugin": "oria-word-to-powerpoint",
+    "version": "0.1.0",
+    "author": "Oria (Oria One Inc.)",
+    "description": "Inventory Word headings, tables, and references and map them to a traceable slide outline.",
+    "github_repo": "ArsenOria/oria-word-to-powerpoint-skills",
+    "published": true
+  },
+  "overview": "Two offline Claude skills help you review Word source material and prepare it for slides. Each ships with a Python 3.9+ standard-library script, a synthetic example, and exact-output evals.\n\n- [Word source inventory](skills/word-source-inventory/SKILL.md) reads main-body paragraphs and supported tables from a `.docx`. It records the heading hierarchy and reference markers.\n- [Word slide outline](skills/word-slide-outline/SKILL.md) creates a draft slide for each heading, keeps tables and units, and records the originating file and block.\n\nReview the figures and references before sharing the outline. [WordprocessingML structure](https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document)",
+  "quick_start_heading": "Extract a Word document and build a slide outline",
+  "quick_start": "Run both scripts from the repository root with Python 3.9 or newer.\n\n```sh\npython3 skills/word-source-inventory/scripts/inventory_docx.py examples/morning-delivery.docx > delivery-inventory.json\npython3 skills/word-slide-outline/scripts/build_slide_outline.py delivery-inventory.json\n```\n\nThe example has three headings and one table. Its outline preserves the delivery figures and identifies the Word table at block 4 and its dispatch-log footnote at block 5. [Word example](examples/morning-delivery.docx) · [Inventory](examples/morning-delivery-inventory.json) · [Outline](examples/morning-delivery-outline.md)",
+  "installed_audit": "After installing the plugin, open Claude Code with the [example inputs](examples/README.md) in the working folder.\n\n> Use word-source-inventory on morning-delivery.docx. Run the bundled script and show its output.\n\n> Use word-slide-outline on morning-delivery-inventory.json. Run the bundled script and show its outline.\n\nCompare the table and links with the source document. [Installed Claude Code run records](tests/README.md)",
+  "install_extracted": "Download or clone this repository. Add the extracted folder as a marketplace and install the plugin. The two example prompts were verified in Claude Code 2.1.316 using an isolated local plugin load.",
+  "install_github": "Enter these commands at the Claude Code prompt to install both skills from this repository.",
+  "install_package": "For a client that accepts individual skills, zip one folder under `skills/` with the repository's LICENSE and NOTICE. Keep each `SKILL.md`, `scripts/`, and `references/` together. The commands require Python 3.9 or newer.",
+  "install_update": "Refresh the marketplace after downloading changes and rerun the quick start to check that the examples match the installed version.",
+  "skills": [
+    {
+      "path": "skills/word-source-inventory/SKILL.md",
+      "name": "Word source inventory",
+      "ask": "Extract headings, paragraphs, table rows, and references from this Word document.",
+      "output": "JSON with heading paths, source blocks, references, and coverage warnings."
+    },
+    {
+      "path": "skills/word-slide-outline/SKILL.md",
+      "name": "Word slide outline",
+      "ask": "Build an outline for PowerPoint slides from this Word inventory and keep the sources.",
+      "output": "A Markdown draft with sections, table values and units, and Word source locators."
+    }
+  ],
+  "exports": [
+    {
+      "task": "Inventory Word content",
+      "report": "Word document (.docx)",
+      "example": "examples/morning-delivery.docx"
+    },
+    {
+      "task": "Build a traceable slide outline",
+      "report": "Word source inventory (JSON)",
+      "example": "examples/morning-delivery-inventory.json"
+    }
+  ],
+  "export_note": "Use a Word document with real heading styles or outline levels. Review the extracted tables and coverage warnings before preparing the final deck.",
+  "csv_workflow": "Run the extraction script on the Word document and pass its JSON to the outline script. Paste reviewed titles and body content into a slide editor.",
+  "connector_workflow": "Install the official Oria connector in Claude or ChatGPT and share the relevant reviewed outline. Check the preview and request editable PowerPoint export. To work within an existing deck, the desktop PowerPoint add-in can insert a redesigned slide with editable elements. [Oria connection FAQ](https://www.oria.one/docs/connect/faq)",
+  "connect_steps": "1. Install the official connector for your chat client or install the PowerPoint add-in. [Claude](https://www.oria.one/docs/connect/claude) · [ChatGPT](https://www.oria.one/docs/connect/chatgpt) · [PowerPoint](https://www.oria.one/docs/connect/powerpoint)\n2. Sign in with an eligible Oria account. Check the plan and token balance before requesting designs. [Billing and usage](https://www.oria.one/docs/billing/overview)\n3. Share the relevant text from your reviewed Word outline. Check the preview and request editable PowerPoint export through the connector.",
+  "trust": "The bundled scripts read the named Word document and JSON locally and make no network calls. The example reports and figures are synthetic. Share material you are authorized to send when you use Oria's hosted workflow. Oria says Starter may retain presentation content for history and reuse. It documents different retention terms for Professional, Team, and Enterprise. [Oria data storage](https://www.oria.one/docs/security/data-storage)",
+  "limits": "The inventory covers ordinary Word `.docx` main-body text, supported heading styles and top-level rectangular tables. It records hyperlink targets and footnote or endnote references. The outline is Markdown for review and handoff. Check coverage warnings for complex tables and wrapped body blocks. Visually review layout and drawings in the original document. Save legacy `.doc` files as `.docx` before using the inventory. [Inventory scope](skills/word-source-inventory/references/word-inventory.md)\n\nThe Oria PowerPoint web add-in inserts the selected design as a picture. Use a supported Microsoft 365 desktop version to work with editable elements in PowerPoint. The separately installed Claude and ChatGPT connectors can export an editable PowerPoint file. [Oria connection FAQ](https://www.oria.one/docs/connect/faq)",
+  "faq": [
+    {
+      "question": "How do I convert a Word document into a PowerPoint outline?",
+      "answer": "Extract the Word headings, table rows, and references, then map them to draft slides for review. Copy the approved titles and body content into your slide editor, or pass the approved outline to a separately installed design tool."
+    },
+    {
+      "question": "How does PowerPoint’s built-in Slides from Outline work?",
+      "answer": "Microsoft documents Word, RTF, and text outlines on desktop Windows, and RTF or text on desktop Mac. Use the desktop app for Slides from Outline. The Markdown from this project is intended for review and handoff. [Microsoft’s import instructions](https://support.microsoft.com/en-us/powerpoint/training/create-a-powerpoint-presentation-from-an-outline)"
+    },
+    {
+      "question": "Which Word headings and tables are included?",
+      "answer": "The parser recognizes common Heading 1–9 styles and document outline levels. It reads rectangular top-level body tables and preserves source row order, including rows marked as headers. Review drawings in Word and check the coverage warnings for complex tables. [Microsoft’s table reference](https://learn.microsoft.com/en-us/office/open-xml/word/working-with-wordprocessingml-tables)"
+    },
+    {
+      "question": "How do I trace a table value or source reference back to Word?",
+      "answer": "Use the document name and body block number, then the table row number for values or row and column for cell references. The example records its table at block 4 and the synthetic dispatch-log footnote at block 5. [Example outline](examples/morning-delivery-outline.md)"
+    },
+    {
+      "question": "Can Oria create editable PowerPoint slides from the reviewed outline?",
+      "answer": "Use the official Oria connector in Claude or ChatGPT to review the design and request editable PowerPoint export. The Oria add-in on supported desktop builds can redesign slides within PowerPoint. The web add-in inserts the chosen design as a picture. [Oria connection FAQ](https://www.oria.one/docs/connect/faq)"
+    }
+  ],
+  "sponsor": "Use or share the skills under MIT, or open an issue with synthetic inputs if you find a problem. For hosted slide design and PowerPoint export, see [Oria](https://www.oria.one/).",
+  "contributing": "Include a small synthetic Word document or inventory, the source location, and the expected and observed behavior. Run the [offline tests](tests/README.md) before opening a pull request.",
+  "official_related": true,
+  "related": [
+    {
+      "name": "Oria Consulting Slides Claude Skills",
+      "url": "https://github.com/ArsenOria/oria-consulting-slides-skills",
+      "why": "Review action titles and evidence after outlining your deck."
+    },
+    {
+      "name": "Oria PowerPoint Workflows",
+      "url": "https://github.com/andreworia/claude-pptx-skills",
+      "why": "Find related PowerPoint templates and OOXML workflows."
+    }
+  ],
+  "connection_url": "https://www.oria.one/resources/install-oria-in-claude-and-chatgpt"
+}

@@ -1,0 +1,7 @@
+{
+  "script": "skills/word-source-inventory/scripts/inventory_docx.py",
+  "args": [
+    "morning-delivery.docx"
+  ],
+  "expected": "expected.md"
+}

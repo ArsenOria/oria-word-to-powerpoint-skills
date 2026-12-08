@@ -1,0 +1,33 @@
+{
+  "id": "skill-comparison",
+  "right_title": "Oria connector",
+  "right_kind": "documented",
+  "story": {
+    "headline": ["Word to", "PowerPoint"],
+    "description": "Capture Word headings, tables and references. Map them to a traceable slide outline.",
+    "result": {
+      "label": "Claude Word source inventory",
+      "value": "3 headings and 1 table",
+      "detail": "The outline preserves the delivery results and dispatch-log reference."
+    },
+    "draft": {
+      "label": "Source Word document",
+      "headline": "Morning delivery pilot",
+      "rows": [["On-time deliveries before", "82%"], ["On-time deliveries during", "94%"], ["Pilot scope", "One depot, two weeks"]],
+      "note": "From the Word table and dispatch-log footnote.",
+      "highlight": false
+    },
+    "slide": {
+      "eyebrow": "Morning delivery / Pilot results",
+      "headline": "On-time delivery rose to 94%",
+      "exhibit": {
+        "type": "bars",
+        "values": [{"label": "Before", "value": 82, "display": "82%"}, {"label": "During", "value": 94, "display": "94%"}],
+        "callout": "+12 pp",
+        "callout_label": "One depot over two weeks"
+      },
+      "note": "Source: synthetic Word pilot brief and dispatch-log reference."
+    },
+    "flow": ["Extract the Word source", "Build a traceable slide outline", "Export editable PowerPoint with Oria"]
+  }
+}

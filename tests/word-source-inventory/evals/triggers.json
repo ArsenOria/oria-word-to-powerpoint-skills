@@ -1,0 +1,13 @@
+{
+  "skill": "word-source-inventory",
+  "should_trigger": [
+    "Extract the heading hierarchy and tables from this .docx.",
+    "Inventory the paragraphs and source footnotes in my Word file.",
+    "Record the source links and row locations in this Word brief."
+  ],
+  "should_not_trigger": [
+    "Turn this existing Word inventory into an evidence-linked slide outline.",
+    "Make this draft PowerPoint slide editable.",
+    "Summarize this PDF from the page images."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "oria-word-to-powerpoint",
+  "description": "Inventory Word headings, tables, and references and map them to a traceable slide outline.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Oria (Oria One Inc.)"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ArsenOria/oria-word-to-powerpoint-skills"
+}

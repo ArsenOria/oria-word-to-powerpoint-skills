@@ -1,0 +1,61 @@
+{
+  "project": "Oria - Convert Word to PowerPoint Claude Skills",
+  "license": "MIT",
+  "year": 2026,
+  "holder": "Oria One Inc.",
+  "version": "0.1.0",
+  "release_date": "2026-12-08",
+  "release_summary": [
+    "Extract Word headings, text, table rows, and document reference markers into an ordered JSON inventory.",
+    "Map the inventory to a Markdown slide outline that retains table units and source locators.",
+    "Ship a synthetic Word example, four exact-output evals, and two installed Claude Code run records."
+  ],
+  "independent": false,
+  "sources": [
+    {
+      "name": "Oria",
+      "url": "https://www.oria.one/",
+      "role": "Published Oria branding and product identity."
+    },
+    {
+      "name": "Oria connection FAQ",
+      "url": "https://www.oria.one/docs/connect/faq",
+      "role": "PowerPoint desktop and web behavior, and editable exports from Claude and ChatGPT connectors."
+    },
+    {
+      "name": "Oria billing and usage",
+      "url": "https://www.oria.one/docs/billing/overview",
+      "role": "Plan and usage details for the separate product."
+    },
+    {
+      "name": "Oria support",
+      "url": "https://www.oria.one/docs/help/contact",
+      "role": "Published contact address for the maintainers."
+    },
+    {
+      "name": "Microsoft WordprocessingML document structure",
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document",
+      "role": "Word main body, paragraphs, and separate reference note parts."
+    },
+    {
+      "name": "Microsoft WordprocessingML table documentation",
+      "url": "https://learn.microsoft.com/en-us/office/open-xml/word/working-with-wordprocessingml-tables",
+      "role": "Native Word table row and cell structure."
+    },
+    {
+      "name": "Microsoft PowerPoint outline documentation",
+      "url": "https://support.microsoft.com/en-us/powerpoint/training/create-a-powerpoint-presentation-from-an-outline",
+      "role": "Desktop and web differences in PowerPoint outline imports."
+    },
+    {
+      "name": "Claude Code plugin marketplaces",
+      "url": "https://code.claude.com/docs/en/plugins/create-marketplace",
+      "role": "Marketplace and plugin manifest format."
+    }
+  ],
+  "security": {
+    "mode": "email",
+    "address": "support@oria.one"
+  },
+  "python_unittest": true
+}

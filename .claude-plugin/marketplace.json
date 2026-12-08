@@ -1,0 +1,14 @@
+{
+  "name": "oria-word-to-powerpoint-skills",
+  "owner": {
+    "name": "Oria (Oria One Inc.)"
+  },
+  "plugins": [
+    {
+      "name": "oria-word-to-powerpoint",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Inventory Word headings, tables, and references and map them to a traceable slide outline."
+    }
+  ]
+}

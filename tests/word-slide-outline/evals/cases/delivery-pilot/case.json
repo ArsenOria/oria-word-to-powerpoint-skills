@@ -1,0 +1,7 @@
+{
+  "script": "skills/word-slide-outline/scripts/build_slide_outline.py",
+  "args": [
+    "input.json"
+  ],
+  "expected": "expected.md"
+}

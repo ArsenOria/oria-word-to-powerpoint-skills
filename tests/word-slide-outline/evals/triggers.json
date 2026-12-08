@@ -1,0 +1,13 @@
+{
+  "skill": "word-slide-outline",
+  "should_trigger": [
+    "Build a slide outline from this exported Word source inventory.",
+    "Map the extracted Word heading paths to draft slides and keep the sources.",
+    "Turn the Word inventory JSON into slide material with its original table units."
+  ],
+  "should_not_trigger": [
+    "Extract the paragraphs and hyperlinks from a raw Word document.",
+    "Convert this slide deck to widescreen.",
+    "Create a finished PowerPoint presentation from this image."
+  ]
+}
